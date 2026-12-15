@@ -1,0 +1,28 @@
+[project]
+name = "tallgrass-infra"
+version = "0.1.0"
+description = "CDK app for the Tallgrass synthetic benchmark (S3, Iceberg, Glue, Athena, Bedrock knowledge base) and its post-deploy scripts"
+requires-python = ">=3.12"
+dependencies = [
+    "aws-cdk-lib>=2.278.0",
+    "boto3>=1.44.21",
+    "constructs>=10.8.1",
+    "duckdb>=2.0.1",
+]
+
+[project.scripts]
+tallgrass-load = "tallgrass_infra.load:main"
+tallgrass-context = "tallgrass_infra.context_setup:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tallgrass_infra"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

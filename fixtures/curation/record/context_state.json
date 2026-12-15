@@ -1,0 +1,6 @@
+{
+ "format": "context-evals.context-state/1",
+ "recorded_at": "2026-12-01T13:00:00Z",
+ "agent_context": {"agent_context_id": "ac-test"},
+ "state_sha256": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"
+}

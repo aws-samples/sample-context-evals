@@ -1,0 +1,22 @@
+{
+  "database": "tallgrass",
+  "tables": {
+    "asset": {
+      "columns": {
+        "asset_id": {"description": "Asset key.", "type": "INTEGER"},
+        "del_flg": {"description": "Soft-delete flag: 'Y' means the row was deleted and should be ignored; 'N' otherwise.", "type": "VARCHAR"},
+        "oec": {"description": "Original equipment cost, USD.", "type": "DECIMAL(12,2)"},
+        "acquired_date": {"description": "Date the unit joined the fleet.", "type": "DATE"}
+      },
+      "description": "Fleet units. One row per physical unit."
+    },
+    "rental_event": {
+      "columns": {
+        "event_id": {"description": "Event key.", "type": "INTEGER"},
+        "event_ts": {"description": "When the event happened.", "type": "TIMESTAMP"},
+        "is_billable": {"description": "Whether the event affects billing.", "type": "BOOLEAN"}
+      },
+      "description": "On-rent, call-off, return and swap events."
+    }
+  }
+}

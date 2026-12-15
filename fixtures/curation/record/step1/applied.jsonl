@@ -1,0 +1,1 @@
+{"applied_at": "2026-12-01T11:00:00Z", "change_set_id": "cs-0001", "entity": {"name": "orders", "type": "AWS::CONTEXT::TABLE"}, "op": "update", "set": {"description": "One row per order; only shipped orders count toward spend."}, "source": "finance-definitions.md", "status": "PUBLISHED"}

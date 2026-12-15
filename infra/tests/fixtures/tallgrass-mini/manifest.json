@@ -1,0 +1,7 @@
+{
+  "generator": "tallgrass-clean-core",
+  "generator_version": 1,
+  "row_counts": {"asset": 3, "rental_event": 5},
+  "scale": 0.01,
+  "seed": 0
+}

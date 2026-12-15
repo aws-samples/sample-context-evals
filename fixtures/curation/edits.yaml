@@ -1,0 +1,42 @@
+# An example edits file for `context-evals curate plan|apply` (#28, Q153), on the placeholder fixture:
+#   uv run context-evals curate plan --edits fixtures/curation/edits.yaml \
+#     --documents fixtures/knowledge/documents --profile <profile> --region <region> --agent-context-id <id>
+# Document sources are relative to --documents; catalog sources name a table or table.column in --catalog
+# (default: catalog.json beside --documents). Quote strings that hold '#' or ':'.
+
+# Set a table's description (an update: only the attributes in `set` change).
+- op: update
+  entity: {name: orders, type: "AWS::CONTEXT::TABLE"}
+  set:
+    description: "One row per order. Only shipped orders count toward customer spend; pending and cancelled orders aren't revenue."
+  source: finance-definitions.md
+  note: "the glossary definition of customer spend, on the table the metric reads"
+
+# A column is named table.column and found through its table's HAS_COLUMN edges.
+- op: update
+  entity: {column: orders.status}
+  set:
+    description: "shipped, pending or cancelled. Only shipped orders count toward spend."
+  source: catalog:orders.status
+
+- op: update
+  entity: {column: customers.region}
+  set:
+    description: "Sales region, north or south: the only two reported. Assigned once, at sign-up."
+  source: tickets/TKT-1.md
+
+# Add a relationship between two existing entities.
+- op: put
+  from: {column: orders.customer_id}
+  to: {column: customers.customer_id}
+  edgeType: REFERENCES
+  source: catalog:orders.customer_id
+  note: "orders.customer_id is the customer who placed the order"
+
+# Remove a relationship that's wrong.
+- op: delete
+  from: {column: orders.order_id}
+  to: {column: customers.customer_id}
+  edgeType: REFERENCES
+  source: catalog:orders.order_id
+  note: "order_id is the order's own key, not a customer reference"

@@ -1,0 +1,31 @@
+{"sql": "SELECT status, COUNT(*) AS n FROM orders GROUP BY status", "timestamp": "2026-11-02T09:00:00Z", "user": "analyst-a", "nearby_text": "", "source": "fixture"}
+{"sql": "select status, count(*) as n\n  from orders\n group by status", "timestamp": "2026-11-03T09:00:00Z", "user": "analyst-a", "nearby_text": "orders by status for the weekly ops review", "source": "fixture"}
+{"sql": "SELECT status, COUNT(*) AS n FROM orders GROUP BY status -- rerun", "timestamp": "2026-11-04T09:00:00Z", "user": "analyst-c", "nearby_text": "", "source": "fixture"}
+{"sql": "SELECT COUNT(*) AS n FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T10:00:00Z", "user": "analyst-c", "nearby_text": "", "source": "fixture"}
+{"sql": "SELECT COUNT(*) AS n FROM orders WHERE status = 'pending'", "timestamp": "2026-11-05T10:00:00Z", "user": "analyst-d", "nearby_text": "", "source": "fixture"}
+{"sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T08:00:00Z", "user": "regional-vp", "nearby_text": "Revenue tile on the regional dashboard", "source": "fixture"}
+{"sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T08:15:00Z", "user": "regional-vp", "nearby_text": "Revenue tile on the regional dashboard", "source": "fixture"}
+{"sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T08:30:00Z", "user": "regional-vp", "nearby_text": "Revenue tile on the regional dashboard", "source": "fixture"}
+{"sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T08:45:00Z", "user": "regional-vp", "nearby_text": "Revenue tile on the regional dashboard", "source": "fixture"}
+{"sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T09:00:00Z", "user": "regional-vp", "nearby_text": "Revenue tile on the regional dashboard", "source": "fixture"}
+{"sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T09:15:00Z", "user": "regional-vp", "nearby_text": "Revenue tile on the regional dashboard", "source": "fixture"}
+{"sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T09:30:00Z", "user": "regional-vp", "nearby_text": "Revenue tile on the regional dashboard", "source": "fixture"}
+{"sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T09:45:00Z", "user": "regional-vp", "nearby_text": "Revenue tile on the regional dashboard", "source": "fixture"}
+{"sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T10:00:00Z", "user": "regional-vp", "nearby_text": "Revenue tile on the regional dashboard", "source": "fixture"}
+{"sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T10:15:00Z", "user": "regional-vp", "nearby_text": "Revenue tile on the regional dashboard", "source": "fixture"}
+{"sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T10:30:00Z", "user": "regional-vp", "nearby_text": "Revenue tile on the regional dashboard", "source": "fixture"}
+{"sql": "SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'", "timestamp": "2026-11-02T10:45:00Z", "user": "regional-vp", "nearby_text": "Revenue tile on the regional dashboard", "source": "fixture"}
+{"sql": "SELECT order_id, total FROM orders_v2 WHERE status = 'cancelled'", "timestamp": "2026-11-06T14:00:00Z", "user": "analyst-e", "nearby_text": "", "source": "fixture"}
+{"sql": "SELECT c.region, SUM(o.total) AS spend FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.region", "timestamp": "2026-11-03T11:00:00Z", "user": "analyst-b", "nearby_text": "spend by region", "source": "fixture"}
+{"sql": "SELECT c.region, SUM(o.total) AS spend FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.region", "timestamp": "2026-11-04T11:00:00Z", "user": "analyst-d", "nearby_text": "", "source": "fixture"}
+{"sql": "SELECT AVG(o.total) AS avg_total FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'north'", "timestamp": "2026-11-03T15:00:00Z", "user": "analyst-b", "nearby_text": "", "source": "fixture"}
+{"sql": "SELECT AVG(o.total) AS avg_total FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'south'", "timestamp": "2026-11-04T15:00:00Z", "user": "analyst-b", "nearby_text": "", "source": "fixture"}
+{"sql": "SELECT * FROM orders", "timestamp": "2026-11-02T02:00:00Z", "user": "svc-etl-nightly", "nearby_text": "", "source": "fixture"}
+{"sql": "SELECT customer_id, region FROM customers", "timestamp": "2026-11-02T02:05:00Z", "user": "airflow-loader", "nearby_text": "", "source": "fixture"}
+{"sql": "CREATE TABLE orders_bkp AS SELECT * FROM orders", "timestamp": "2026-11-02T12:00:00Z", "user": "analyst-a", "nearby_text": "", "source": "fixture"}
+{"sql": "ALTER TABLE orders ADD COLUMN note VARCHAR", "timestamp": "2026-11-02T12:01:00Z", "user": "analyst-a", "nearby_text": "", "source": "fixture"}
+{"sql": "DROP TABLE orders_bkp", "timestamp": "2026-11-02T12:02:00Z", "user": "analyst-a", "nearby_text": "", "source": "fixture"}
+{"sql": "INSERT INTO orders VALUES (7, 1, 'shipped', 1.00)", "timestamp": "2026-11-02T12:03:00Z", "user": "analyst-b", "nearby_text": "", "source": "fixture"}
+{"sql": "UPDATE orders SET status = 'shipped' WHERE order_id = 3", "timestamp": "2026-11-02T12:04:00Z", "user": "analyst-b", "nearby_text": "", "source": "fixture"}
+{"sql": "DELETE FROM orders WHERE order_id = 5", "timestamp": "2026-11-02T12:05:00Z", "user": "analyst-b", "nearby_text": "", "source": "fixture"}
+{"sql": "MERGE INTO orders t USING orders s ON t.order_id = s.order_id WHEN MATCHED THEN DELETE", "timestamp": "2026-11-02T12:06:00Z", "user": "analyst-b", "nearby_text": "", "source": "fixture"}

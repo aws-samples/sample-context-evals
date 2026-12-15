@@ -1,0 +1,8 @@
+date,arm,phase,setting,hours,activity
+2026-10-05,context,setup,pilot,16,reviewed the first curation proposals
+2026-10-06,agentic,setup,pilot,4,checked AgenticRetrieve answers on sample questions
+2026-10-20,context,upkeep,pilot,3,reviewed a change set after a source sync
+2026-11-18,context,upkeep,pilot,5,reviewed change sets and an ontology edit
+2026-10-07,docs,setup,pilot,2,removed stale pages from the documents
+2026-11-02,docs,upkeep,pilot,1,updated the definitions page
+2026-09-15,context,setup,synthetic,3,curated the synthetic benchmark's context

@@ -1,0 +1,13 @@
+{
+  "app": "uv run python -m tallgrass_infra.app",
+  "watch": {
+    "include": ["tallgrass_infra/**"]
+  },
+  "context": {
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/core:defaultCrossStackReferences": "strong",
+    "@aws-cdk/aws-iam:minimizePolicies": true,
+    "@aws-cdk/aws-s3:serverAccessLogsUseBucketPolicy": true,
+    "@aws-cdk/aws-s3:createDefaultLoggingPolicy": true
+  }
+}

@@ -1,0 +1,44 @@
+# A filled-in economics worksheet for the made-up report fixture (fixtures/report/make_run.py --context-arms).
+# Every number is invented; none comes from a customer.
+hourly_rate_usd: 120
+amortization_months: 12
+volume:
+  expected: 5000
+  min: 100
+  max: 1000000
+
+groups:
+  single_table:
+    value_correct: {low: 4, high: 10}
+    cost_of_error: {low: 2, high: 8}
+    notes: "an analyst's lookup; an error is usually caught on a re-check"
+  join:
+    value_correct: {low: 8, high: 25}
+    cost_of_error: {low: 5, high: 20}
+  governed_metric:
+    value_correct: {low: 30, high: 120}
+    cost_of_error: {low: 20, high: 150}
+    notes: "a wrong governed metric can reach a board deck"
+  ambiguous:
+    value_correct: {low: 5, high: 30}
+    cost_of_error: {low: 10, high: 60}
+
+arms:
+  docs:
+    fixed_setup_usd:
+      picking_documents: {usd: 1500, estimated: true, note: "two days of an analyst"}
+    monthly_upkeep_usd: {}
+  context:
+    letter: F
+    fixed_setup_usd:
+      ingestion_agent_units: {usd: 400, estimated: true, note: "until the pricing run measures it"}
+      engineering: 3000
+    monthly_upkeep_usd:
+      storage: 40
+  agentic:
+    letter: G
+    fixed_setup_usd:
+      ingestion_agent_units: {usd: 400, estimated: true, note: "the same Agent Context as arm F"}
+      engineering: 1500
+    monthly_upkeep_usd:
+      storage: 40

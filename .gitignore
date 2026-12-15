@@ -1,0 +1,6 @@
+results/
+.venv/
+__pycache__/
+cdk.out/
+.claude/worktrees/
+.claude/settings.local.json

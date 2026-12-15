@@ -1,0 +1,3 @@
+{"sql": "SELECT status, COUNT(*) AS n FROM orders GROUP BY status", "timestamp": "2026-11-02T09:14:00Z", "user": "analyst-a", "nearby_text": "orders by status for the weekly ops review", "source": "fixture"}
+{"sql": "SELECT AVG(o.total) AS avg_total FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.region = 'north' AND o.status = 'shipped'", "timestamp": "2026-11-03T15:40:00Z", "user": "analyst-b", "nearby_text": "", "source": "fixture"}
+{"sql": "SELECT customer_id, SUM(total) AS spend FROM orders WHERE status = 'shipped' GROUP BY customer_id ORDER BY spend DESC LIMIT 1", "timestamp": "2026-11-04T11:02:00Z", "user": "analyst-a", "nearby_text": "who is our biggest customer?", "source": "fixture"}

@@ -1,0 +1,24 @@
+{
+  "database": "placeholder",
+  "glossary": {
+    "customer spend": "The sum of order totals over a customer's shipped orders. Pending and cancelled orders don't count."
+  },
+  "tables": {
+    "customers": {
+      "columns": {
+        "customer_id": {"description": "Customer key.", "type": "INTEGER"},
+        "region": {"description": "Sales region: north or south.", "type": "VARCHAR"}
+      },
+      "description": "One row per customer."
+    },
+    "orders": {
+      "columns": {
+        "customer_id": {"description": "The customer who placed the order.", "type": "INTEGER"},
+        "order_id": {"description": "Order key.", "type": "INTEGER"},
+        "status": {"description": "shipped, pending or cancelled. Only shipped orders count toward spend.", "type": "VARCHAR"},
+        "total": {"description": "Order value in USD.", "type": "DECIMAL(10,2)"}
+      },
+      "description": "One row per order."
+    }
+  }
+}

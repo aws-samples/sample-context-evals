@@ -1,0 +1,72 @@
+# Economics worksheet for `context-evals economics` (docs/eval-design.md section 5).
+#
+# Fill it in with the customer. Money is in USD. Quote any string that contains '#'.
+# A cost item is a number, or {usd: <number>, estimated: true, note: "..."} when it's a guess; every result
+# that depends on an estimated item says so.
+
+hourly_rate_usd: null        # loaded cost of one hour of curation or engineering time
+amortization_months: 12      # setup costs are spread over this many months
+
+volume:                      # questions a month that the agents will get
+  expected: null             # the TCO table and the recommendation use this
+  min: 100                   # the break-even chart's range
+  max: 1000000
+
+# Optional: how many months the curation-hours log's upkeep entries cover. By default it's the calendar months
+# from the first upkeep entry to the last.
+# upkeep_months_logged: 3
+
+# Per primary group: what one answer is worth, as a low and a high value.
+#   value_correct: what a correct answer saves or earns (analyst time, a faster decision).
+#   cost_of_error: what a confident wrong answer costs (a re-check, a wrong customer answer, a wrong board
+#                  metric). Abstentions and partial answers are priced at zero.
+# Only the groups in the eval set need values; leave the rest null.
+groups:
+  single-table:
+    value_correct: {low: null, high: null}
+    cost_of_error: {low: null, high: null}
+    notes: ""
+  join:
+    value_correct: {low: null, high: null}
+    cost_of_error: {low: null, high: null}
+    notes: ""
+  governed-metric:
+    value_correct: {low: null, high: null}
+    cost_of_error: {low: null, high: null}
+    notes: ""
+  business-rule:
+    value_correct: {low: null, high: null}
+    cost_of_error: {low: null, high: null}
+    notes: ""
+  documents:
+    value_correct: {low: null, high: null}
+    cost_of_error: {low: null, high: null}
+    notes: ""
+  sql-plus-documents:
+    value_correct: {low: null, high: null}
+    cost_of_error: {low: null, high: null}
+    notes: ""
+  ambiguous:
+    value_correct: {low: null, high: null}
+    cost_of_error: {low: null, high: null}
+    notes: ""
+  unanswerable:
+    value_correct: {low: null, high: null}
+    cost_of_error: {low: null, high: null}
+    notes: ""
+
+# Per arm, by the name the run uses: one-off setup costs and monthly upkeep, not counting curation hours (those
+# come from the curation-hours log, at hourly_rate_usd). An arm with no entry has no fixed costs.
+# `letter` is the arm's letter in the design (A to G); floor, catalog and docs have theirs already. The
+# break-even compares arms F and G (and routers that escalate to them) with C, D and E.
+arms:
+  docs:
+    fixed_setup_usd: {}      # e.g. picking and cleaning the documents: {usd: 800, estimated: true}
+    monthly_upkeep_usd: {}
+  # context:
+  #   letter: F
+  #   fixed_setup_usd:
+  #     ingestion_agent_units: {usd: 300, estimated: true, note: "until the pricing run measures it"}
+  #     engineering: 2000
+  #   monthly_upkeep_usd:
+  #     storage: 25

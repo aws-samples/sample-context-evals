@@ -1,0 +1,60 @@
+version: 2
+semantic_models:
+- name: orders
+  description: Orders.
+  model: ref('orders')
+  entities:
+  - name: order
+    type: primary
+    expr: order_id
+  - name: customer
+    type: foreign
+    expr: customer_id
+  dimensions:
+  - name: status
+    type: categorical
+  - name: region
+    type: categorical
+    expr: customers.region
+  measures:
+  - name: shipped_total
+    agg: sum
+    description: Order totals of shipped orders, in USD.
+    expr: total
+    filter: status = 'shipped'
+metrics:
+- name: customer_spend
+  label: Customer spend
+  description: The sum of order totals over a customer's shipped orders. Pending and cancelled orders don't count.
+  type: simple
+  type_params:
+    measure: shipped_total
+  meta:
+    governed: true
+    certified_by: Finance
+    parameters: {}
+    sql: |-
+      SELECT customer_id, sum(total) AS customer_spend
+      FROM orders
+      WHERE status = 'shipped'
+      GROUP BY customer_id
+- name: regional_spend
+  label: Regional spend
+  description: Customer spend summed over one sales region.
+  type: derived
+  type_params:
+    expr: customer_spend
+    metrics:
+    - name: customer_spend
+  meta:
+    governed: true
+    certified_by: Finance
+    parameters:
+      region:
+        type: string
+        default: north
+        description: Sales region.
+    sql: |-
+      SELECT sum(o.total) AS regional_spend
+      FROM orders o JOIN customers c USING (customer_id)
+      WHERE o.status = 'shipped' AND c.region = '{{ region }}'

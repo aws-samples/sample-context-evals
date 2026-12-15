@@ -1,0 +1,4 @@
+# METRICS-MARKER-9b2e (test fixture; the real file is written by tallgrass-generate)
+metrics:
+  - name: m_fixture
+    description: "A fixture metric."
