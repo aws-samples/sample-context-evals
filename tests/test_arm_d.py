@@ -141,7 +141,7 @@ def test_sources_are_relative_whether_s3_uris_or_https_urls():
     from context_evals.kb import relative_path
 
     # A managed knowledge base's Retrieve gives virtual-hosted HTTPS URLs; ingestion gives s3:// URIs.
-    assert relative_path("s3://bkt/documents/tickets/TKT-1.md") == "tickets/TKT-1.md"
-    assert relative_path("https://bkt.s3.us-east-1.amazonaws.com/documents/tickets/TKT-1.md") == "tickets/TKT-1.md"
-    assert relative_path("https://s3.us-east-1.amazonaws.com/bkt/documents/a%20b.md") == "a b.md"
+    assert relative_path("s3://amzn-s3-demo-bucket/documents/tickets/TKT-1.md") == "tickets/TKT-1.md"
+    assert relative_path("https://amzn-s3-demo-bucket.s3.us-east-1.amazonaws.com/documents/tickets/TKT-1.md") == "tickets/TKT-1.md"
+    assert relative_path("https://s3.us-east-1.amazonaws.com/amzn-s3-demo-bucket/documents/a%20b.md") == "a b.md"
     assert relative_path("https://example.com/documents/x.md") == "https://example.com/documents/x.md"

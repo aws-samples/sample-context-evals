@@ -27,16 +27,16 @@ DOCUMENTS_PREFIX = "documents/"
 
 def _s3_key(uri: str) -> str | None:
     """The object key of an s3:// URI or an HTTPS S3 URL, or None for anything else. A managed knowledge base's
-    Retrieve gives sources as virtual-hosted HTTPS URLs (https://bucket.s3.region.amazonaws.com/key)."""
+    Retrieve gives sources as virtual-hosted HTTPS URLs (https://<bucket>.s3.<region>.amazonaws.com/<key>)."""
     if uri.startswith("s3://"):
         return uri[len("s3://"):].partition("/")[2]
     parsed = urlparse(uri)
     if parsed.scheme != "https" or not parsed.hostname or not parsed.hostname.endswith(".amazonaws.com"):
         return None
     host, path = parsed.hostname, unquote(parsed.path.lstrip("/"))
-    if host.startswith("s3.") or host.startswith("s3-"):  # path style: s3.region.amazonaws.com/bucket/key
+    if host.startswith("s3.") or host.startswith("s3-"):  # path style: s3.<region>.amazonaws.com/<bucket>/<key>
         return path.partition("/")[2]
-    if ".s3." in host or ".s3-" in host:  # virtual-hosted style: bucket.s3.region.amazonaws.com/key
+    if ".s3." in host or ".s3-" in host:  # virtual-hosted style: <bucket>.s3.<region>.amazonaws.com/<key>
         return path
     return None
 
