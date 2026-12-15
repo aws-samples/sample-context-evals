@@ -60,12 +60,12 @@ def test_columns_follow_the_parquet_order(tmp_path):
 def test_staging_ddl_and_ctas(tmp_path):
     out = _real_output(tmp_path)
     cols = load.column_order(out, "asset")
-    ddl = load.staging_ddl("asset", cols, out.catalog["tables"]["asset"], "s3://lake/raw/asset/")
+    ddl = load.staging_ddl("asset", cols, out.catalog["tables"]["asset"], "s3://amzn-s3-demo-lake/raw/asset/")
     assert ddl.startswith(f"CREATE EXTERNAL TABLE `{names.STAGING_DATABASE}`.`asset` (")
     assert "`asset_id` int,\n  `acquired_date` date,\n  `oec` decimal(12,2),\n  `del_flg` string" in ddl
-    assert ddl.endswith("STORED AS PARQUET\nLOCATION 's3://lake/raw/asset/'")
+    assert ddl.endswith("STORED AS PARQUET\nLOCATION 's3://amzn-s3-demo-lake/raw/asset/'")
     assert "COMMENT" not in ddl  # comments go through Glue, so no SQL escaping of catalog text
-    ctas = load.ctas_sql("asset", cols, "s3://lake/iceberg/asset/x/")
+    ctas = load.ctas_sql("asset", cols, "s3://amzn-s3-demo-lake/iceberg/asset/x/")
     assert f'CREATE TABLE "{names.DATABASE}"."asset"' in ctas
     assert "table_type = 'ICEBERG'" in ctas and "is_external = false" in ctas
     assert f'AS SELECT "asset_id", "acquired_date", "oec", "del_flg" FROM "{names.STAGING_DATABASE}"."asset"' in ctas
@@ -98,13 +98,13 @@ def test_update_table_request_is_valid_and_keeps_iceberg_parameters():
         "CatalogId": "x",
         "VersionId": "1",
         "TableType": "EXTERNAL_TABLE",
-        "Parameters": {"table_type": "ICEBERG", "metadata_location": "s3://lake/iceberg/asset/x/metadata/1.json"},
+        "Parameters": {"table_type": "ICEBERG", "metadata_location": "s3://amzn-s3-demo-lake/iceberg/asset/x/metadata/1.json"},
         "StorageDescriptor": {
             "Columns": [
                 {"Name": c, "Type": "string", "Parameters": {"iceberg.field.id": str(i)}}
                 for i, c in enumerate(["asset_id", "acquired_date", "oec", "del_flg"], 1)
             ],
-            "Location": "s3://lake/iceberg/asset/x",
+            "Location": "s3://amzn-s3-demo-lake/iceberg/asset/x",
         },
     }
     ti = load.table_input_with_comments(get_table, entry)

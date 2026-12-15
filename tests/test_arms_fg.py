@@ -116,7 +116,7 @@ def test_search_documents_returns_5_passages_like_arm_d_from_every_mapped_knowle
     stub_agent_context(session, AC, kbs=TWO_KBS)
     q = "how is net revenue defined"
     stub_retrieve(session, KB_DOCS, q, [(f"{DOCUMENTS_URI}/doc-{i}.md", 0.9 - i / 10, f"doc {i}") for i in range(5)])
-    stub_retrieve(session, KB_METRICS, q, [("s3://bucket/metrics/metrics.yaml.txt", 0.85, "net_revenue: ...")])
+    stub_retrieve(session, KB_METRICS, q, [("s3://amzn-s3-demo-bucket/metrics/metrics.yaml.txt", 0.85, "net_revenue: ...")])
     usage = Usage()
     out = tools("context", context_backends(session), usage)["search_documents"].handler({"query": q})
     # Parity with arm D: the same number of passages per search, merged by score across the knowledge bases.

@@ -116,7 +116,7 @@ def test_a_query_over_the_timeout_is_stopped_and_is_a_sql_error(no_aws):
     "CREATE TABLE x AS SELECT * FROM t",
     "INSERT INTO t VALUES (1)",
     "DELETE FROM t",
-    "UNLOAD (SELECT * FROM t) TO 's3://bucket/x/' WITH (format = 'PARQUET')",
+    "UNLOAD (SELECT * FROM t) TO 's3://amzn-s3-demo-bucket/x/' WITH (format = 'PARQUET')",
     "SELECT 1; DROP TABLE t",
     "MSCK REPAIR TABLE t",
 ])

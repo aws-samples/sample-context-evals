@@ -42,7 +42,7 @@ def _s3_key(uri: str) -> str | None:
 
 
 def relative_path(uri: str, prefix: str = DOCUMENTS_PREFIX) -> str:
-    """s3://bucket/documents/tickets/TKT-1.md, or the same object as an HTTPS S3 URL, -> tickets/TKT-1.md.
+    """s3://amzn-s3-demo-bucket/documents/tickets/TKT-1.md, or the same object as an HTTPS S3 URL, -> tickets/TKT-1.md.
     Anything else is returned as it is."""
     key = _s3_key(uri)
     if key is None:

@@ -43,7 +43,7 @@ class StubSession:
             s.assert_no_pending_responses()
 
 
-DOCUMENTS_URI = "s3://tallgrassdata-documentsbucket-example/documents"
+DOCUMENTS_URI = "s3://amzn-s3-demo-documents/documents"
 
 
 def stub_kb_documents(session: StubSession, kb: str, paths, status: str = "INDEXED", ds: str = "DSTEST0001"):

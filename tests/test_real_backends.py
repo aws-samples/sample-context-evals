@@ -86,7 +86,7 @@ def test_benchmark_outputs_reads_the_deployed_stacks_outputs(no_aws):
     session = StubSession()
     stub = session.stub("cloudformation")
     for stack, outputs in [("TallgrassData", {"AthenaWorkGroupName": "tallgrass", "GlueDatabaseName": "tallgrass",
-                                              "DataLakeBucketName": "lake"}),
+                                              "DataLakeBucketName": "amzn-s3-demo-lake"}),
                            ("TallgrassKnowledge", {"KnowledgeBaseId": "KBTEST0001"})]:
         stub.add_response("describe_stacks", {"Stacks": [{
             "StackName": stack, "CreationTime": "2026-12-01T00:00:00Z", "StackStatus": "CREATE_COMPLETE",
